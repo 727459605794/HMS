@@ -1,0 +1,31 @@
+<!-- <h2>Patient Dashboard</h2>
+
+<h3>Appointments</h3>
+
+{% for a in appointments %}
+    <p>{{ a.doctor }} - {{ a.status }}</p>
+{% empty %}
+    <p>No appointments found</p>
+{% endfor %} -->
+<h2>--- PATIENT DASHBOARD ---</h2>
+
+<a href="/book/">Book Appointment</a>
+<hr>
+
+<h3>Appointments</h3>
+{% for a in appointments %}
+<p>{{ a.doctor.name }} | {{ a.appointment_type }} | {{ a.status }}</p>
+{% empty %}
+<p>No appointments yet</p>
+{% endfor %}
+
+<hr>
+<h3>Bills</h3>
+{% for b in invoices %}
+<p>Amount: ₹{{ b.amount }} | Status: {{ b.status }}</p>
+{% empty %}
+<p>No bills</p>
+{% endfor %}
+
+<br>
+<a href="/logout/">Logout</a>
